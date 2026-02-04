@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinta Hatiiii — Be My Valentine</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Great+Vibes&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{height:100vh;background:radial-gradient(circle at top,#1a001f,#000);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;color:#f5e6f7;overflow:hidden;}
+.fog{position:fixed;inset:0;background:url('https://www.transparenttextures.com/patterns/smoke.png');opacity:0.08;animation:drift 60s linear infinite;pointer-events:none;}
+@keyframes drift{from{background-position:0 0;}to{background-position:1200px 0;}}
+.card{position:relative;background:rgba(10,0,15,0.78);border:1px solid rgba(255,255,255,0.12);box-shadow:0 0 55px rgba(186,85,211,0.35);padding:4rem 3rem 3.5rem;max-width:760px;text-align:center;border-radius:22px;backdrop-filter:blur(10px);z-index:1;transition:transform 1s ease;}
+h1{font-family:'Great Vibes',cursive;font-size:4.6rem;color:#e6b3ff;margin-bottom:1rem;text-shadow:0 0 30px rgba(230,179,255,0.8);}
+p{font-size:1.2rem;line-height:1.8;margin:1.1rem 0;color:#f3d9ff;}.question{font-size:1.7rem;margin:2.2rem 0 1.4rem;}.buttons{position:relative;height:140px;margin-top:1.6rem;}
+.yes{background:linear-gradient(135deg,#a0005a,#3b001e);border:none;padding:1.35rem 4.1rem;font-size:1.55rem;color:#ffe6f2;border-radius:48px;cursor:pointer;box-shadow:0 0 40px rgba(230,70,160,1);transition:transform .25s ease,box-shadow .25s ease;}
+.yes:hover{transform:scale(1.1);box-shadow:0 0 65px rgba(230,70,160,1);}
+.no{position:absolute;background:#14000d;color:#ffb3d9;border:1px solid rgba(255,255,255,0.22);font-size:.6rem;padding:.25rem .6rem;border-radius:12px;cursor:pointer;}
+.final{position:fixed;inset:0;background:radial-gradient(circle,#2a002f,#000);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:10;overflow:hidden;text-align:center;padding:2rem;opacity:0;transition:opacity 2s ease;}
+.final h2{font-family:'Great Vibes',cursive;font-size:5rem;color:#ffd6f0;text-shadow:0 0 40px rgba(255,182,213,1);}
+.spice{opacity:0;margin-top:1.8rem;font-size:1.85rem;color:#ffd6f0;text-shadow:0 0 10px rgba(255,182,213,0.7);animation:fadeGlow 4.2s ease forwards;animation-delay:1.4s;}
+@keyframes fadeGlow{0%{opacity:0;filter:blur(6px);}60%{opacity:1;filter:blur(0);}100%{opacity:1;text-shadow:0 0 48px rgba(255,182,213,1);}}
+.floating{position:absolute;font-size:2.2rem;animation:float 6s linear infinite;pointer-events:none;}
+@keyframes float{from{transform:translateY(110vh);opacity:1;}to{transform:translateY(-15vh);opacity:0;}}
+.play-earned{margin-top:2rem;background:linear-gradient(135deg,#6b0038,#220010);color:#ffe6f2;border:none;border-radius:999px;padding:.95rem 1.9rem;font-size:1.05rem;cursor:pointer;box-shadow:0 0 30px rgba(230,70,160,.9);}
+.signature{margin-top:2.4rem;font-family:'Great Vibes',cursive;font-size:2.2rem;color:#e6b3ff;text-shadow:0 0 22px rgba(230,179,255,.8);}
+.heartbeat{position:fixed;inset:0;z-index:9;pointer-events:none;animation:beat 1.2s ease-in-out 2;}
+@keyframes beat{0%{box-shadow:inset 0 0 0 rgba(0,0,0,0);}25%{box-shadow:inset 0 0 120px rgba(0,0,0,.45);}50%{box-shadow:inset 0 0 0 rgba(0,0,0,0);}75%{box-shadow:inset 0 0 160px rgba(0,0,0,.55);}100%{box-shadow:inset 0 0 0 rgba(0,0,0,0);}}
+</style>
+</head>
+<body>
+<div class="fog"></div>
+<div class="heartbeat" id="heartbeat"></div>
+<div class="card" id="card">
+<h1>Cinta Hatiiii</h1>
+<p>In every lifetime and every universe, my heart finds you.</p>
+<div class="question">Will you be my Valentine?</div>
+<div class="buttons">
+<button class="yes" onclick="sayYes()">YES — Forever 💜</button>
+<button class="no" id="no">no</button>
+</div>
+</div>
+<div class="final" id="final">
+<h2>Forever Us 💋</h2>
+<div class="spice">I can’t wait to have you all to myself… no interruptions, no mercy 😈</div>
+<button class="play-earned" onclick="openEarned()">▶ Play “Earned It”</button>
+<div class="signature">— Thamindu Yasanga Wijesinghe</div>
+</div>
+<script>
+const noBtn=document.getElementById('no');
+const heartbeat=document.getElementById('heartbeat');
+function moveNo(){const x=Math.random()*(window.innerWidth-50);const y=Math.random()*(window.innerHeight-30);noBtn.style.left=x+'px';noBtn.style.top=y+'px';}
+setInterval(moveNo,240);
+function openEarned(){window.open('https://www.youtube.com/watch?v=waU75jdUnYw','_blank');}
+function sayYes(){heartbeat.style.display='block';
+const card=document.getElementById('card');const final=document.getElementById('final');
+card.style.transition='opacity 1s ease, transform 1s ease';card.style.opacity=0;card.style.transform='scale(0.9)';
+setTimeout(()=>{card.style.display='none';final.style.display='flex';setTimeout(()=>{final.style.opacity=1;const emojis=['💋','💜','🎆','✨'];const floats=[];for(let i=0;i<60;i++){const el=document.createElement('div');el.className='floating';el.style.left=Math.random()*100+'vw';el.style.animationDuration=4+Math.random()*4+'s';el.textContent=emojis[Math.floor(Math.random()*emojis.length)];final.appendChild(el);floats.push(el);}setTimeout(()=>{floats.forEach(el=>{if(el.textContent==='💜')el.textContent='🔥';});},4200);},50);},1100);}
+</script>
+</body>
+</html>
